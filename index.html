@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE PASSWORD WORLD — S.M.H.K Studios</title>
+  <style>
+    /* =========================================================================
+       THE PASSWORD WORLD - DESIGN SYSTEM & THEMES
+       Pure CSS3, zero external dependencies, responsive & accessible.
+       ========================================================================= */
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #121826;
+      --bg-card: rgba(20, 27, 45, 0.85);
+      --bg-input: #0e1424;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-glow: rgba(99, 102, 241, 0.32);
+      --accent-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --success-border: rgba(16, 185, 129, 0.42);
+
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.1);
+      --danger-border: rgba(244, 63, 94, 0.42);
+
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.48);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-input: #f8fafc;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-glow: rgba(79, 70, 229, 0.22);
+
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.1);
+      --success-border: rgba(5, 150, 105, 0.38);
+
+      --danger: #e11d48;
+      --danger-bg: rgba(225, 29, 72, 0.08);
+      --danger-border: rgba(225, 29, 72, 0.36);
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 15%, var(--accent-glow) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(236, 72, 153, 0.14) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       LAYOUT & SCREENS
+       ========================================================================= */
+    .app-container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 20px 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-full);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(12px);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       HOME SCREEN
+       ========================================================================= */
+    .home-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 16px 24px;
+    }
+
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-grad);
+      box-shadow: 0 18px 42px var(--accent-glow);
+      margin-bottom: 24px;
+      animation: floatLogo 4s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .logo-wrap svg {
+      width: 52px;
+      height: 52px;
+      color: #ffffff;
+    }
+
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .home-title {
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .home-subtitle {
+      max-width: 560px;
+      color: var(--text-secondary);
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      margin-bottom: 32px;
+    }
+
+    .home-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: var(--radius-md);
+      background: var(--accent-grad);
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 26px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px var(--accent-glow);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .home-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 34px;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-pill .lbl {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* =========================================================================
+       GAMEPLAY SCREEN
+       ========================================================================= */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-primary);
+      padding: 10px 0 14px;
+      margin: 0 -4px;
+      padding-left: 4px;
+      padding-right: 4px;
+      backdrop-filter: blur(14px);
+    }
+
+    .progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(14px);
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .level-badge .pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .timer-badge {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-input);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-grad);
+      border-radius: var(--radius-full);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .input-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .password-box {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background: var(--bg-input);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .password-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+
+    .password-input {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 52px 14px 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      resize: none;
+      overflow-wrap: anywhere;
+      line-height: 1.4;
+    }
+
+    .password-input:focus {
+      outline: none;
+    }
+
+    .password-input.masked {
+      -webkit-text-security: disc;
+      letter-spacing: 0.14em;
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+    }
+
+    .eye-toggle:hover {
+      background: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .helper-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .helper-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .helper-chip.good {
+      color: var(--success);
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    .helper-chip.warn {
+      color: var(--warning);
+      border-color: rgba(245, 158, 11, 0.35);
+      background: var(--warning-bg);
+    }
+
+    /* Rules List */
+    .rules-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 2px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--danger);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      animation: unlockPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .rule-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .rule-card.passed {
+      border-color: var(--success-border);
+      border-left-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .rule-card.failed {
+      border-color: var(--danger-border);
+      border-left-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    @keyframes unlockPop {
+      0% { opacity: 0; transform: translateY(-12px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .rule-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rule-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .rule-status-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+    }
+
+    .rule-card.passed .rule-status-icon {
+      background: var(--success);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .rule-card.failed .rule-status-icon {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .rule-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .rule-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .rule-hint {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      padding-left: 40px;
+    }
+
+    .rule-card.passed .rule-hint {
+      color: var(--success);
+      opacity: 0.9;
+    }
+
+    .rule-widget {
+      margin-top: 10px;
+      padding-left: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .captcha-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .challenge-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .mini-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       CARD SCREENS (DEVELOPER / VICTORY)
+       ========================================================================= */
+    .center-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      margin: 24px auto;
+    }
+
+    .dev-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 24px 0;
+      text-align: left;
+    }
+
+    .dev-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .dev-item .k {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .dev-item .v {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    /* Victory confetti */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -16px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(108vh) rotate(720deg);
+        opacity: 0.15;
+      }
+    }
+
+    .victory-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .final-pw-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      word-break: break-all;
+      margin: 10px 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    /* =========================================================================
+       MODAL (HOW TO PLAY & CONFIRM RESET)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-lg);
+      animation: unlockPop 0.25s ease;
+    }
+
+    .modal-card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 22px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .modal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .modal-list .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .app-container {
+        padding: 12px 14px 56px;
+      }
+      .rule-hint,
+      .rule-widget {
+        padding-left: 0;
+      }
+      .home-stats {
+        grid-template-columns: 1fr;
+        max-width: 240px;
+      }
+      .victory-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- =====================================================================
+         HOME SCREEN
+         ===================================================================== -->
+    <section id="screenHome" class="screen active" aria-label="Home Screen">
+      <div class="top-bar">
+        <div class="brand-mini">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+            <rect x="3" y="11" width="18" height="10" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>S.M.H.K STUDIOS</span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" data-action="toggle-theme" aria-label="Toggle Light or Dark Mode">
+            <span class="theme-icon"></span>
+            <span class="theme-label">Theme</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-hero">
+        <div class="logo-wrap" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="12" y="28" width="40" height="26" rx="7" />
+            <path d="M21 28v-8a11 11 0 0 1 22 0v8" />
+            <circle cx="32" cy="40" r="3.5" fill="currentColor" stroke="none" />
+            <path d="M32 43.5v4.5" />
+          </svg>
+        </div>
+
+        <div class="studio-badge">S.M.H.K STUDIOS PRESENTS</div>
+        <h1 class="home-title">THE PASSWORD WORLD</h1>
+        <p class="home-subtitle">
+          Craft a single password that survives 50 escalating logic challenges. Every unlocked rule stays active at the same time.
+        </p>
+
+        <div class="home-buttons">
+          <button id="btnPlay" class="btn-primary" type="button">
+            <span>Play Game</span>
+          </button>
+          <button id="btnContinue" class="btn-secondary" type="button" style="display: none;">
+            <span>Continue Game</span>
+          </button>
+          <button id="btnHowTo" class="btn-secondary" type="button">
+            <span>How to Play</span>
+          </button>
+          <button id="btnDeveloper" class="btn-secondary" type="button">
+            <span>About Developer</span>
+          </button>
+        </div>
+
+        <div class="home-stats">
+          <div class="stat-pill">
+            <div class="val">50</div>
+            <div class="lbl">Levels</div>
+          </div>
+          <div class="stat-pill">
+            <div class="val">Live</div>
+            <div class="lbl">Validation</div>
+          </div>
+          <div class="stat-pill">
+            <div class="val">Auto</div>
+            <div class="lbl">Save</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer-credit">
+        Designed &amp; Developed by S.H.M.K Studios &bull; Created &amp; Developed by S.M.H.K | Syed Hassan Kazmi &copy; 2026&ndash;2027
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         GAMEPLAY SCREEN
+         ===================================================================== -->
+    <section id="screenGame" class="screen" aria-label="Gameplay Screen">
+      <div class="top-bar">
+        <button class="icon-btn" id="btnBackHome" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Home</span>
+        </button>
+        <div class="top-actions">
+          <button class="icon-btn" data-action="toggle-theme" type="button">
+            <span class="theme-icon"></span>
+            <span class="theme-label">Theme</span>
+          </button>
+          <button class="icon-btn danger" id="btnResetGame" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sticky-header">
+        <div class="progress-card">
+          <div class="progress-meta">
+            <div class="level-badge">
+              <span>Level</span>
+              <span class="pill" id="levelCounter">1 / 50</span>
+            </div>
+            <div class="timer-badge" id="timerDisplay">00:00</div>
+          </div>
+
+          <div class="progress-track" aria-label="Progress Bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <div class="input-label-row">
+            <label for="passwordInput">Your Password</label>
+            <span id="passedSummary">0 / 1 rules passed</span>
+          </div>
+
+          <div class="password-box">
+            <input
+              id="passwordInput"
+              class="password-input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Start typing your password..."
+            />
+            <button id="btnTogglePw" class="eye-toggle" type="button" aria-label="Show or Hide Password" title="Show / Hide Password">
+              <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="helper-strip">
+            <span class="helper-chip" id="chipLength">Length: 0</span>
+            <span class="helper-chip" id="chipDigitSum">Digit Sum: 0 / 25</span>
+            <span class="helper-chip" id="chipVowels">Vowels: 0</span>
+            <span class="helper-chip" id="chipRoman">Roman Product: 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rules-header">
+        <span>Active Rules</span>
+        <span id="activeCountLabel">1 Unlocked</span>
+      </div>
+
+      <div class="rules-list" id="rulesList"></div>
+    </section>
+
+    <!-- =====================================================================
+         VICTORY SCREEN
+         ===================================================================== -->
+    <section id="screenVictory" class="screen" aria-label="Victory Screen">
+      <div class="top-bar">
+        <div class="brand-mini">THE PASSWORD WORLD</div>
+        <div class="top-actions">
+          <button class="icon-btn" data-action="toggle-theme" type="button">
+            <span class="theme-icon"></span>
+            <span class="theme-label">Theme</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="center-card">
+        <div class="logo-wrap" style="margin: 0 auto 20px;">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 14h28v10a14 14 0 0 1-28 0V14Z"/>
+            <path d="M18 18H10v4a8 8 0 0 0 8 8"/>
+            <path d="M46 18h8v4a8 8 0 0 1-8 8"/>
+            <path d="M32 38v10"/>
+            <path d="M22 50h20"/>
+          </svg>
+        </div>
+
+        <div class="studio-badge">CONGRATULATIONS</div>
+        <h2 class="home-title" style="font-size: clamp(1.9rem, 5vw, 2.7rem);">You Conquered All 50 Levels!</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 8px;">
+          Every single rule in THE PASSWORD WORLD was satisfied at the same time.
+        </p>
+
+        <div class="victory-stats">
+          <div class="stat-pill">
+            <div class="val">50 / 50</div>
+            <div class="lbl">Levels Completed</div>
+          </div>
+          <div class="stat-pill">
+            <div class="val" id="victoryTime">00:00</div>
+            <div class="lbl">Completion Time</div>
+          </div>
+        </div>
+
+        <div style="text-align: left; font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">
+          Final Winning Password
+        </div>
+        <div class="final-pw-box">
+          <span id="finalPasswordText" style="flex: 1;"></span>
+          <button id="btnToggleFinalPw" class="mini-btn" type="button">Hide</button>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button id="btnPlayAgain" class="btn-primary" type="button">Play Again</button>
+          <button id="btnVictoryHome" class="btn-secondary" type="button">Home</button>
+        </div>
+      </div>
+
+      <footer class="footer-credit">
+        Created &amp; Developed by S.M.H.K | Syed Hassan Kazmi &copy; 2026&ndash;2027
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         DEVELOPER SCREEN
+         ===================================================================== -->
+    <section id="screenDeveloper" class="screen" aria-label="Developer Screen">
+      <div class="top-bar">
+        <button class="icon-btn" id="btnDevBack" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Back</span>
+        </button>
+        <button class="icon-btn" data-action="toggle-theme" type="button">
+          <span class="theme-icon"></span>
+          <span class="theme-label">Theme</span>
+        </button>
+      </div>
+
+      <div class="center-card">
+        <div class="studio-badge">ABOUT DEVELOPER</div>
+        <h2 class="home-title" style="font-size: 2rem;">THE PASSWORD WORLD</h2>
+        <p style="color: var(--text-secondary);">
+          Original puzzle, logic, challenge, and strategy game crafted for desktop, tablet, and mobile browsers.
+        </p>
+
+        <div class="dev-grid">
+          <div class="dev-item">
+            <div class="k">Developer</div>
+            <div class="v">Syed.M.Hassan.Kazmi</div>
+          </div>
+          <div class="dev-item">
+            <div class="k">Studio</div>
+            <div class="v">S.M.H.K STUDIOS</div>
+          </div>
+          <div class="dev-item">
+            <div class="k">Game Title</div>
+            <div class="v">THE PASSWORD WORLD</div>
+          </div>
+          <div class="dev-item">
+            <div class="k">Credits</div>
+            <div class="v">Designed and developed by Abu Studios.</div>
+          </div>
+          <div class="dev-item">
+            <div class="k">Copyright</div>
+            <div class="v">Created &amp; Developed by S.M.H.K | Syed Hassan Kazmi &copy; 2026&ndash;2027</div>
+          </div>
+        </div>
+
+        <button id="btnDevPlay" class="btn-primary" type="button">Play Game</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- =======================================================================
+       HOW TO PLAY MODAL
+       ======================================================================= -->
+  <div id="modalHowTo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+    <div class="modal-card">
+      <h2 id="howToTitle">How to Play</h2>
+      <ul class="modal-list">
+        <li><span class="dot"></span><span>Type a password in the input field to satisfy the first rule.</span></li>
+        <li><span class="dot"></span><span>Whenever every unlocked rule is valid, the next rule unlocks automatically.</span></li>
+        <li><span class="dot"></span><span>All previous rules remain active simultaneously and must continue to pass.</span></li>
+        <li><span class="dot"></span><span>Green checkmarks indicate completed rules. Red cards indicate rules that still need attention.</span></li>
+        <li><span class="dot"></span><span>Use the Light and Dark Mode button at any time. Your theme and progress auto-save locally.</span></li>
+      </ul>
+      <div class="modal-actions">
+        <button id="btnCloseHowTo" class="btn-primary" type="button">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       RESET CONFIRMATION MODAL
+       ======================================================================= -->
+  <div id="modalReset" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal-card">
+      <h2 id="resetTitle">Reset Progress?</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 20px;">
+        This will clear your current password, unlocked level, and timer so you can start again from Level 1.
+      </p>
+      <div class="modal-actions">
+        <button id="btnCancelReset" class="btn-secondary" type="button">Cancel</button>
+        <button id="btnConfirmReset" class="btn-primary" style="background: var(--danger); box-shadow: none;" type="button">Reset Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       THE PASSWORD WORLD — CORE GAME ENGINE
+       Pure Vanilla JavaScript, modular 50-rule validator, LocalStorage save.
+       Strict rule: NO examples in any rule text or hint.
+       ========================================================================= */
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "tpw_save_v1";
+      const THEME_KEY = "tpw_theme_v1";
+
+      // Dynamic daily & challenge data
+      const now = new Date();
+      const TODAY_DAY = String(now.getDate()).padStart(2, "0");
+      const TODAY_MONTH = String(now.getMonth() + 1).padStart(2, "0");
+      const TODAY_TOKEN = `${TODAY_DAY}-${TODAY_MONTH}`;
+
+      const CAPTCHA_POOL = ["K7M4Q", "R9P2X", "W5T8N", "H3Z6B", "J4V9D", "C8L2F"];
+      const SECRET_WORDS = ["horizon", "quantum", "velvet", "cipher", "summit", "beacon"];
+      const REQUIRED_SEQUENCES = ["#@!", "$%*", "!@?", "#$&"];
+      const EMOJI_PAIRS = ["🔥⭐", "🚀🌙", "💎🔑", "⚡🎯"];
+      const MATH_CHALLENGES = [
+        { a: 6, b: 7, ans: 42 },
+        { a: 8, b: 9, ans: 72 },
+        { a: 7, b: 8, ans: 56 },
+        { a: 9, b: 4, ans: 36 }
+      ];
+
+      // Curated validation dictionaries
+      const MONTHS = [
+        "january","february","march","april","may","june",
+        "july","august","september","october","november","december"
+      ];
+
+      const COUNTRIES = [
+        "pakistan","india","china","japan","france","germany","italy","spain",
+        "brazil","canada","mexico","russia","egypt","turkey","iran","iraq",
+        "oman","qatar","nepal","chile","peru","kenya","ghana","sudan","syria",
+        "jordan","norway","sweden","poland","greece","korean","korea","thai",
+        "thailand","vietnam","malaysia","indonesia","australia","argentina",
+        "colombia","morocco","nigeria","ukraine","belgium","austria","swiss",
+        "switzerland","portugal","ireland","scotland","england","usa","uk"
+      ];
+
+      const PLANETS = [
+        "mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"
+      ];
+
+      const COLORS = [
+        "red","blue","green","yellow","black","white","orange","purple",
+        "pink","brown","gray","grey","cyan","gold","silver","violet","indigo"
+      ];
+
+      const ELEMENTS_2 = [
+        "he","li","be","ne","na","mg","al","si","cl","ar","ca","sc","ti","cr",
+        "mn","fe","co","ni","cu","zn","ga","ge","as","se","br","kr","rb","sr",
+        "ag","cd","in","sn","sb","te","xe","cs","ba","pt","au","hg","tl","pb",
+        "bi","po","at","rn","fr","ra"
+      ];
+
+      const ANIMALS = [
+        "lion","tiger","bear","wolf","fox","deer","zebra","giraffe","panda",
+        "koala","eagle","hawk","owl","crow","duck","swan","frog","toad",
+        "snake","cobra","shark","whale","dolphin","otter","seal","crab",
+        "squid","octopus","horse","sheep","goat","camel","rabbit","mouse",
+        "rat","cat","dog","ant","bee","wasp","lynx","puma","yak","ape","bat"
+      ];
+
+      const DIRECTIONS = ["north","south","east","west"];
+      const WEEKDAYS = ["monday","tuesday","wednesday","thursday","friday","saturday","sunday"];
+      const MUSIC_WORDS = ["piano","guitar","violin","flute","drum","jazz","rock","opera","cello","harp","bass","disco"];
+      const SHAPES = ["circle","square","triangle","oval","cube","sphere","star","heart","diamond","cone"];
+      const WEATHER = ["rain","snow","wind","storm","cloud","fog","thunder","frost","sun","hail","breeze"];
+      const SEASONS = ["spring","summer","autumn","fall","winter"];
+      const CURRENCIES = ["dollar","euro","pound","rupee","yen","franc","peso","dinar","riyal","dirham"];
+      const WEB_TOKENS = [".com",".org",".net",".io",".pk",".edu",".gov",".co"];
+
+      const ROMAN_VAL = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+
+      // Helper functions
+      function getDigitSum(str) {
+        let sum = 0;
+        for (const ch of str) {
+          if (ch >= "0" && ch <= "9") sum += Number(ch);
+        }
+        return sum;
+      }
+
+      function getRomanProduct(str) {
+        let product = 1;
+        let found = false;
+        for (const ch of str) {
+          if (Object.prototype.hasOwnProperty.call(ROMAN_VAL, ch)) {
+            product *= ROMAN_VAL[ch];
+            found = true;
+          }
+        }
+        return { found, product };
+      }
+
+      function countVowels(str) {
+        const m = str.match(/[aeiouAEIOU]/g);
+        return m ? m.length : 0;
+      }
+
+      function hasEmoji(str) {
+        return /\p{Extended_Pictographic}/u.test(str);
+      }
+
+      function isPrime(n) {
+        if (n < 2) return false;
+        for (let i = 2; i * i <= n; i++) {
+          if (n % i === 0) return false;
+        }
+        return true;
+      }
+
+      function containsTwoDigitPrime(str) {
+        const nums = str.match(/\d+/g) || [];
+        for (const token of nums) {
+          for (let i = 0; i <= token.length - 2; i++) {
+            const val = Number(token.slice(i, i + 2));
+            if (val >= 10 && val <= 99 && isPrime(val)) return true;
+          }
+        }
+        return false;
+      }
+
+      function containsLeapYear(str) {
+        const nums = str.match(/\d{4}/g) || [];
+        return nums.some((s) => {
+          const y = Number(s);
+          return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+        });
+      }
+
+      function containsPalindrome(str) {
+        const clean = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+        for (let i = 0; i < clean.length; i++) {
+          for (let j = i + 3; j <= clean.length; j++) {
+            const sub = clean.slice(i, j);
+            let ok = true;
+            for (let l = 0, r = sub.length - 1; l < r; l++, r--) {
+              if (sub[l] !== sub[r]) { ok = false; break; }
+            }
+            if (ok) return true;
+          }
+        }
+        return false;
+      }
+
+      function containsAny(str, list) {
+        const low = str.toLowerCase();
+        return list.some((w) => low.includes(w));
+      }
+
+      function uniqueLettersCount(str) {
+        const set = new Set((str.toLowerCase().match(/[a-z]/g)) || []);
+        return set.size;
+      }
+
+      function renderCaptchaSvg(text) {
+        const chars = text.split("");
+        const colors = ["#1e293b", "#4f46e5", "#be123c", "#0f766e", "#7c2d12"];
+        const lettersSvg = chars.map((ch, idx) => {
+          const x = 18 + idx * 24;
+          const y = 29 + (idx % 2 === 0 ? -2 : 3);
+          const rot = (idx % 2 === 0 ? -12 : 11);
+          const col = colors[idx % colors.length];
+          return `<text x="${x}" y="${y}" fill="${col}" font-family="monospace" font-size="22" font-weight="800" transform="rotate(${rot} ${x} ${y})">${ch}</text>`;
+        }).join("");
+
+        return `<svg width="140" height="42" viewBox="0 0 140 42" xmlns="http://www.w3.org/2000/svg" aria-label="CAPTCHA image">
+          <rect width="140" height="42" fill="#f8fafc"/>
+          <path d="M4 12 Q 50 38, 136 10" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+          <path d="M8 32 Q 70 4, 132 30" stroke="#cbd5e1" stroke-width="1.4" fill="none"/>
+          ${lettersSvg}
+        </svg>`;
+      }
+
+      // Game State
+      let state = {
+        password: "",
+        unlockedLevel: 1,
+        startTime: Date.now(),
+        elapsedSeconds: 0,
+        completed: false,
+        captchaIdx: 0,
+        secretIdx: 0,
+        seqIdx: 0,
+        emojiPairIdx: 0,
+        mathIdx: 0,
+        pwHidden: false,
+        finalPwHidden: false
+      };
+
+      let timerInterval = null;
+      let lastRenderedCount = 0;
+
+      // =======================================================================
+      // 50 PROGRESSIVE, MUTUALLY COMPATIBLE RULES (ZERO EXAMPLES)
+      // =======================================================================
+      const RULES = [
+        {
+          id: 1,
+          title: "Your password must contain at least 5 characters.",
+          hint: "Add more characters until the length reaches five.",
+          check: (pw) => pw.length >= 5
+        },
+        {
+          id: 2,
+          title: "Your password must contain at least one number.",
+          hint: "Include a numeric digit anywhere in your password.",
+          check: (pw) => /\d/.test(pw)
+        },
+        {
+          id: 3,
+          title: "Your password must contain an uppercase letter.",
+          hint: "Include at least one capital letter.",
+          check: (pw) => /[A-Z]/.test(pw)
+        },
+        {
+          id: 4,
+          title: "Your password must contain a lowercase letter.",
+          hint: "Include at least one small letter.",
+          check: (pw) => /[a-z]/.test(pw)
+        },
+        {
+          id: 5,
+          title: "Your password must contain a special character.",
+          hint: "Add a non-alphanumeric symbol.",
+          check: (pw) => /[^A-Za-z0-9\s]/.test(pw)
+        },
+        {
+          id: 6,
+          title: "All digits in your password must add up to exactly 25.",
+          hint: "Adjust the numbers until their combined sum equals twenty-five.",
+          check: (pw) => getDigitSum(pw) === 25
+        },
+        {
+          id: 7,
+          title: "Your password must contain the full name of a calendar month.",
+          hint: "Spell out any of the twelve months in full.",
+          check: (pw) => containsAny(pw, MONTHS)
+        },
+        {
+          id: 8,
+          title: "Your password must contain an uppercase Roman numeral letter.",
+          hint: "Include at least one capital Roman numeral symbol.",
+          check: (pw) => /[IVXLCDM]/.test(pw)
+        },
+        {
+          id: 9,
+          title: "All uppercase Roman numeral letters must multiply to exactly 35.",
+          hint: "Keep uppercase Roman numerals limited so their product equals thirty-five.",
+          check: (pw) => {
+            const { found, product } = getRomanProduct(pw);
+            return found && product === 35;
+          }
+        },
+        {
+          id: 10,
+          title: "Your password must contain the name of a country.",
+          hint: "Write any recognized nation name.",
+          check: (pw) => containsAny(pw, COUNTRIES)
+        },
+        {
+          id: 11,
+          title: "Your password must contain an emoji.",
+          hint: "Insert any pictographic emoji symbol.",
+          check: (pw) => hasEmoji(pw)
+        },
+        {
+          id: 12,
+          title: `Your password must contain today's date in day-month format (${TODAY_TOKEN}).`,
+          hint: "Include the exact two-digit day, hyphen, and two-digit month shown above.",
+          check: (pw) => pw.includes(TODAY_TOKEN)
+        },
+        {
+          id: 13,
+          title: "Your password must contain a mathematical equation.",
+          hint: "Write digits joined by an arithmetic operator, an equals sign, and a result.",
+          check: (pw) => /\d+\s*[+\-*/]\s*\d+\s*=\s*\d+/.test(pw)
+        },
+        {
+          id: 14,
+          title: "Your password must contain the name of a planet in our solar system.",
+          hint: "Spell out one of the eight planets.",
+          check: (pw) => containsAny(pw, PLANETS)
+        },
+        {
+          id: 15,
+          title: "Your password must contain a common color name.",
+          hint: "Add a standard color word.",
+          check: (pw) => containsAny(pw, COLORS)
+        },
+        {
+          id: 16,
+          title: "Your password must contain the displayed CAPTCHA answer.",
+          hint: "Read the distorted characters inside the box carefully.",
+          widget: () => `
+            <div class="captcha-box">${renderCaptchaSvg(CAPTCHA_POOL[state.captchaIdx])}</div>
+            <button type="button" class="mini-btn" data-action="refresh-captcha">New CAPTCHA</button>
+          `,
+          check: (pw) => pw.toUpperCase().includes(CAPTCHA_POOL[state.captchaIdx])
+        },
+        {
+          id: 17,
+          title: "Your password must include a valid algebraic chess move.",
+          hint: "Use a file letter from the first eight letters paired with a rank digit from one to eight.",
+          check: (pw) => /(?:[KQRBN]?[a-h][1-8](?:\+|#)?)/.test(pw)
+        },
+        {
+          id: 18,
+          title: "Your password must contain the assigned secret word.",
+          hint: "Include the word shown on the badge below.",
+          widget: () => `<span class="challenge-badge">${SECRET_WORDS[state.secretIdx]}</span>`,
+          check: (pw) => pw.toLowerCase().includes(SECRET_WORDS[state.secretIdx])
+        },
+        {
+          id: 19,
+          title: "Your password must contain at least 8 vowels.",
+          hint: "Add more of the five standard vowel letters.",
+          check: (pw) => countVowels(pw) >= 8
+        },
+        {
+          id: 20,
+          title: "Your password must have a minimum length of 30 characters.",
+          hint: "Keep expanding your password until it reaches thirty characters.",
+          check: (pw) => pw.length >= 30
+        },
+        {
+          id: 21,
+          title: "Your password must contain a two-digit prime number.",
+          hint: "Include a number between ten and ninety-nine that has only two factors.",
+          check: (pw) => containsTwoDigitPrime(pw)
+        },
+        {
+          id: 22,
+          title: "Your password must contain a four-digit leap year.",
+          hint: "Add a calendar year divisible by four under the Gregorian leap rule.",
+          check: (pw) => containsLeapYear(pw)
+        },
+        {
+          id: 23,
+          title: "Your password must contain a two-letter chemical element symbol.",
+          hint: "Spell out any standard two-letter symbol from the periodic table.",
+          check: (pw) => containsAny(pw, ELEMENTS_2)
+        },
+        {
+          id: 24,
+          title: "Your password must include the required symbol sequence.",
+          hint: "Copy the exact sequence displayed on the badge below.",
+          widget: () => `<span class="challenge-badge">${REQUIRED_SEQUENCES[state.seqIdx]}</span>`,
+          check: (pw) => pw.includes(REQUIRED_SEQUENCES[state.seqIdx])
+        },
+        {
+          id: 25,
+          title: "Your password must contain a valid 24-hour time.",
+          hint: "Write two hour digits, a colon, and two minute digits.",
+          check: (pw) => /(?:[01]\d|2[0-3]):[0-5]\d/.test(pw)
+        },
+        {
+          id: 26,
+          title: "Your password must contain a palindrome of at least 3 characters.",
+          hint: "Include a sequence of letters or digits that reads the same forwards and backwards.",
+          check: (pw) => containsPalindrome(pw)
+        },
+        {
+          id: 27,
+          title: "Your password must include the required emoji pair.",
+          hint: "Place both emojis shown below side by side.",
+          widget: () => `<span class="challenge-badge">${EMOJI_PAIRS[state.emojiPairIdx]}</span>`,
+          check: (pw) => pw.includes(EMOJI_PAIRS[state.emojiPairIdx])
+        },
+        {
+          id: 28,
+          title: "Your password must contain the exact numeric answer to the displayed problem.",
+          hint: "Solve the multiplication shown below and include the product.",
+          widget: () => {
+            const m = MATH_CHALLENGES[state.mathIdx];
+            return `<span class="challenge-badge">${m.a} × ${m.b} = ?</span>`;
+          },
+          check: (pw) => pw.includes(String(MATH_CHALLENGES[state.mathIdx].ans))
+        },
+        {
+          id: 29,
+          title: "Your password must include the name of an animal.",
+          hint: "Add any recognized land or sea creature name.",
+          check: (pw) => containsAny(pw, ANIMALS)
+        },
+        {
+          id: 30,
+          title: "Checkpoint: All previous 29 rules must be valid simultaneously.",
+          hint: "Fix any red rule cards above to clear this checkpoint.",
+          check: (pw) => RULES.slice(0, 29).every((r) => r.check(pw))
+        },
+        {
+          id: 31,
+          title: "Your password must contain at least 3 distinct special characters.",
+          hint: "Use three or more different punctuation or symbol characters.",
+          check: (pw) => {
+            const specials = new Set((pw.match(/[^A-Za-z0-9\s]/g)) || []);
+            return specials.size >= 3;
+          }
+        },
+        {
+          id: 32,
+          title: "Your password must contain a compass direction.",
+          hint: "Write one of the four cardinal directions.",
+          check: (pw) => containsAny(pw, DIRECTIONS)
+        },
+        {
+          id: 33,
+          title: "Your password must contain a day of the week.",
+          hint: "Spell out any of the seven weekday names.",
+          check: (pw) => containsAny(pw, WEEKDAYS)
+        },
+        {
+          id: 34,
+          title: "Your password must contain a musical instrument or genre word.",
+          hint: "Add a word connected to playing or categorizing music.",
+          check: (pw) => containsAny(pw, MUSIC_WORDS)
+        },
+        {
+          id: 35,
+          title: "Your password must contain the name of a geometric shape.",
+          hint: "Spell out a common two-dimensional or three-dimensional form.",
+          check: (pw) => containsAny(pw, SHAPES)
+        },
+        {
+          id: 36,
+          title: "Your password must contain a weather word.",
+          hint: "Include a term that describes atmospheric conditions.",
+          check: (pw) => containsAny(pw, WEATHER)
+        },
+        {
+          id: 37,
+          title: "Your password must contain the name of a season.",
+          hint: "Add one of the four yearly seasons.",
+          check: (pw) => containsAny(pw, SEASONS)
+        },
+        {
+          id: 38,
+          title: "Your password must contain the name of a currency.",
+          hint: "Spell out a recognized monetary unit.",
+          check: (pw) => containsAny(pw, CURRENCIES)
+        },
+        {
+          id: 39,
+          title: "Your password must contain a pair of identical consecutive letters.",
+          hint: "Place the same letter twice in a row.",
+          check: (pw) => /([a-zA-Z])\1/.test(pw)
+        },
+        {
+          id: 40,
+          title: "Your password must contain a matching pair of brackets.",
+          hint: "Open and close a pair of parentheses, square brackets, or curly braces.",
+          check: (pw) => /\([^)]*\)|\[[^\]]*\]|\{[^}]*\}/.test(pw)
+        },
+        {
+          id: 41,
+          title: "Your password must contain a continuous word of at least 7 letters.",
+          hint: "Write seven or more letters together without interruption.",
+          check: (pw) => /[a-zA-Z]{7,}/.test(pw)
+        },
+        {
+          id: 42,
+          title: "Your password must contain a percentage value.",
+          hint: "Place a percent sign directly after one or more digits.",
+          check: (pw) => /\d+%/.test(pw)
+        },
+        {
+          id: 43,
+          title: "Your password must contain both an exclamation mark and a question mark.",
+          hint: "Make sure both punctuation marks appear somewhere in the text.",
+          check: (pw) => pw.includes("!") && pw.includes("?")
+        },
+        {
+          id: 44,
+          title: "Your password must begin with an uppercase letter.",
+          hint: "Ensure the very first character is a capital letter.",
+          check: (pw) => /^[A-Z]/.test(pw)
+        },
+        {
+          id: 45,
+          title: "Your password must end with a special character or an emoji.",
+          hint: "Finish the password with a non-alphanumeric symbol or pictograph.",
+          check: (pw) => /([^A-Za-z0-9\s]|\p{Extended_Pictographic})$/u.test(pw)
+        },
+        {
+          id: 46,
+          title: "Your password must not start or end with a space.",
+          hint: "Remove any leading or trailing whitespace.",
+          check: (pw) => pw.length > 0 && pw === pw.trim()
+        },
+        {
+          id: 47,
+          title: "Your password must contain at least 12 distinct letters.",
+          hint: "Broaden your vocabulary to use more unique alphabet characters.",
+          check: (pw) => uniqueLettersCount(pw) >= 12
+        },
+        {
+          id: 48,
+          title: "Your password must contain a top-level web domain suffix.",
+          hint: "Include a dot followed by a standard domain ending.",
+          check: (pw) => containsAny(pw, WEB_TOKENS)
+        },
+        {
+          id: 49,
+          title: "Your password must reach a minimum length of 55 characters.",
+          hint: "Continue adding valid characters until the length reaches fifty-five.",
+          check: (pw) => pw.length >= 55
+        },
+        {
+          id: 50,
+          title: "Grand Master Checkpoint: All 49 previous rules must be satisfied together.",
+          hint: "Resolve every remaining red card to complete the game.",
+          check: (pw) => RULES.slice(0, 49).every((r) => r.check(pw))
+        }
+      ];
+
+      // =======================================================================
+      // DOM REFERENCES
+      // =======================================================================
+      const screens = {
+        home: document.getElementById("screenHome"),
+        game: document.getElementById("screenGame"),
+        victory: document.getElementById("screenVictory"),
+        developer: document.getElementById("screenDeveloper")
+      };
+
+      const passwordInput = document.getElementById("passwordInput");
+      const rulesList = document.getElementById("rulesList");
+      const levelCounter = document.getElementById("levelCounter");
+      const progressFill = document.getElementById("progressFill");
+      const timerDisplay = document.getElementById("timerDisplay");
+      const passedSummary = document.getElementById("passedSummary");
+      const activeCountLabel = document.getElementById("activeCountLabel");
+
+      const chipLength = document.getElementById("chipLength");
+      const chipDigitSum = document.getElementById("chipDigitSum");
+      const chipVowels = document.getElementById("chipVowels");
+      const chipRoman = document.getElementById("chipRoman");
+
+      const btnContinue = document.getElementById("btnContinue");
+      const modalHowTo = document.getElementById("modalHowTo");
+      const modalReset = document.getElementById("modalReset");
+      const toastEl = document.getElementById("toast");
+
+      // =======================================================================
+      // THEME MANAGEMENT
+      // =======================================================================
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem(THEME_KEY, theme);
+        const isDark = theme === "dark";
+        const sunSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+        const moonSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+        document.querySelectorAll(".theme-icon").forEach((el) => {
+          el.innerHTML = isDark ? sunSvg : moonSvg;
+        });
+        document.querySelectorAll(".theme-label").forEach((el) => {
+          el.textContent = isDark ? "Light" : "Dark";
+        });
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      }
+
+      // =======================================================================
+      // STORAGE & TIMER
+      // =======================================================================
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.unlockedLevel === "number") {
+            state = { ...state, ...parsed };
+            return true;
+          }
+        } catch (err) {
+          return false;
+        }
+        return false;
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerInterval = setInterval(() => {
+          if (!state.completed) {
+            state.elapsedSeconds += 1;
+            timerDisplay.textContent = formatTime(state.elapsedSeconds);
+            if (state.elapsedSeconds % 5 === 0) saveState();
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      // =======================================================================
+      // SCREEN NAVIGATION
+      // =======================================================================
+      function showScreen(name) {
+        Object.values(screens).forEach((s) => s.classList.remove("active"));
+        screens[name].classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (name === "game") {
+          passwordInput.value = state.password;
+          timerDisplay.textContent = formatTime(state.elapsedSeconds);
+          evaluateAndRender();
+          startTimer();
+          setTimeout(() => passwordInput.focus(), 180);
+        } else {
+          stopTimer();
+        }
+      }
+
+      // =======================================================================
+      // RULE VALIDATION & RENDERING
+      // =======================================================================
+      function evaluateAndRender() {
+        const pw = state.password;
+
+        // Progressive unlocking: unlock next rule whenever all currently unlocked pass
+        let unlocked = state.unlockedLevel;
+        while (unlocked < RULES.length) {
+          const allPass = RULES.slice(0, unlocked).every((r) => r.check(pw));
+          if (allPass) {
+            unlocked += 1;
+          } else {
+            break;
+          }
+        }
+        if (unlocked > state.unlockedLevel) {
+          state.unlockedLevel = unlocked;
+          showToast(`Level ${state.unlockedLevel} Unlocked!`);
+          saveState();
+        }
+
+        // Update helper chips
+        const dSum = getDigitSum(pw);
+        const vCount = countVowels(pw);
+        const roman = getRomanProduct(pw);
+
+        chipLength.textContent = `Length: ${pw.length}`;
+        chipDigitSum.textContent = `Digit Sum: ${dSum} / 25`;
+        chipDigitSum.className = `helper-chip ${dSum === 25 ? "good" : dSum > 25 ? "warn" : ""}`;
+        chipVowels.textContent = `Vowels: ${vCount}`;
+        chipVowels.className = `helper-chip ${vCount >= 8 ? "good" : ""}`;
+        chipRoman.textContent = `Roman Product: ${roman.found ? roman.product : "—"}`;
+        chipRoman.className = `helper-chip ${roman.found && roman.product === 35 ? "good" : ""}`;
+
+        // Count passed among unlocked
+        const activeRules = RULES.slice(0, state.unlockedLevel);
+        let passedCount = 0;
+        const results = activeRules.map((rule) => {
+          const ok = rule.check(pw);
+          if (ok) passedCount += 1;
+          return { rule, ok };
+        });
+
+        // Update progress UI
+        const pct = Math.round((passedCount / RULES.length) * 100);
+        levelCounter.textContent = `${state.unlockedLevel} / ${RULES.length}`;
+        progressFill.style.width = `${pct}%`;
+        passedSummary.textContent = `${passedCount} / ${activeRules.length} rules passed`;
+        activeCountLabel.textContent = `${activeRules.length} Unlocked`;
+
+        // Render rules: newest unlocked first, failed prioritized above passed?
+        // Keep newest unlocked at top while preserving clear visual order.
+        const sorted = [...results].reverse().sort((a, b) => Number(a.ok) - Number(b.ok));
+
+        const checkSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+        const crossSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+
+        rulesList.innerHTML = sorted.map(({ rule, ok }) => {
+          const widgetHtml = rule.widget ? `<div class="rule-widget">${rule.widget()}</div>` : "";
+          const hintHtml = ok
+            ? `<div class="rule-hint">Requirement satisfied.</div>`
+            : `<div class="rule-hint">${rule.hint}</div>`;
+          return `
+            <article class="rule-card ${ok ? "passed" : "failed"}" data-rule-id="${rule.id}">
+              <div class="rule-top">
+                <div class="rule-left">
+                  <div class="rule-status-icon">${ok ? checkSvg : crossSvg}</div>
+                  <div>
+                    <div class="rule-num">Rule ${rule.id}</div>
+                    <div class="rule-title">${rule.title}</div>
+                  </div>
+                </div>
+              </div>
+              ${widgetHtml}
+              ${hintHtml}
+            </article>
+          `;
+        }).join("");
+
+        lastRenderedCount = activeRules.length;
+
+        // Check full victory
+        if (state.unlockedLevel === RULES.length && passedCount === RULES.length && !state.completed) {
+          state.completed = true;
+          saveState();
+          triggerVictory();
+        }
+      }
+
+      // =======================================================================
+      // VICTORY & CONFETTI
+      // =======================================================================
+      function triggerVictory() {
+        stopTimer();
+        document.getElementById("victoryTime").textContent = formatTime(state.elapsedSeconds);
+        state.finalPwHidden = false;
+        updateFinalPasswordDisplay();
+        showScreen("victory");
+        launchConfetti();
+      }
+
+      function updateFinalPasswordDisplay() {
+        const el = document.getElementById("finalPasswordText");
+        const btn = document.getElementById("btnToggleFinalPw");
+        if (state.finalPwHidden) {
+          el.textContent = "•".repeat(Math.min(state.password.length, 32));
+          btn.textContent = "Show";
+        } else {
+          el.textContent = state.password;
+          btn.textContent = "Hide";
+        }
+      }
+
+      function launchConfetti() {
+        const layer = document.getElementById("confettiLayer");
+        layer.innerHTML = "";
+        const colors = ["#6366f1", "#ec4899", "#10b981", "#f59e0b", "#38bdf8", "#a855f7"];
+        for (let i = 0; i < 90; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = `${Math.random() * 100}%`;
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.animationDuration = `${2.4 + Math.random() * 2.8}s`;
+          piece.style.animationDelay = `${Math.random() * 0.8}s`;
+          piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+          layer.appendChild(piece);
+        }
+        setTimeout(() => { layer.innerHTML = ""; }, 5800);
+      }
+
+      function resetGame() {
+        state = {
+          password: "",
+          unlockedLevel: 1,
+          startTime: Date.now(),
+          elapsedSeconds: 0,
+          completed: false,
+          captchaIdx: Math.floor(Math.random() * CAPTCHA_POOL.length),
+          secretIdx: Math.floor(Math.random() * SECRET_WORDS.length),
+          seqIdx: Math.floor(Math.random() * REQUIRED_SEQUENCES.length),
+          emojiPairIdx: Math.floor(Math.random() * EMOJI_PAIRS.length),
+          mathIdx: Math.floor(Math.random() * MATH_CHALLENGES.length),
+          pwHidden: false,
+          finalPwHidden: false
+        };
+        passwordInput.value = "";
+        saveState();
+        btnContinue.style.display = "none";
+      }
+
+      // =======================================================================
+      // EVENT LISTENERS
+      // =======================================================================
+      document.querySelectorAll('[data-action="toggle-theme"]').forEach((btn) => {
+        btn.addEventListener("click", toggleTheme);
+      });
+
+      document.getElementById("btnPlay").addEventListener("click", () => {
+        if (state.completed) resetGame();
+        showScreen("game");
+      });
+
+      btnContinue.addEventListener("click", () => {
+        showScreen("game");
+      });
+
+      document.getElementById("btnBackHome").addEventListener("click", () => {
+        saveState();
+        btnContinue.style.display = state.password.length > 0 || state.unlockedLevel > 1 ? "inline-flex" : "none";
+        showScreen("home");
+      });
+
+      document.getElementById("btnHowTo").addEventListener("click", () => {
+        modalHowTo.classList.add("open");
+      });
+
+      document.getElementById("btnCloseHowTo").addEventListener("click", () => {
+        modalHowTo.classList.remove("open");
+      });
+
+      modalHowTo.addEventListener("click", (e) => {
+        if (e.target === modalHowTo) modalHowTo.classList.remove("open");
+      });
+
+      document.getElementById("btnDeveloper").addEventListener("click", () => showScreen("developer"));
+      document.getElementById("btnDevBack").addEventListener("click", () => showScreen("home"));
+      document.getElementById("btnDevPlay").addEventListener("click", () => showScreen("game"));
+
+      document.getElementById("btnResetGame").addEventListener("click", () => {
+        modalReset.classList.add("open");
+      });
+
+      document.getElementById("btnCancelReset").addEventListener("click", () => {
+        modalReset.classList.remove("open");
+      });
+
+      document.getElementById("btnConfirmReset").addEventListener("click", () => {
+        modalReset.classList.remove("open");
+        resetGame();
+        evaluateAndRender();
+        timerDisplay.textContent = "00:00";
+        showToast("Game reset to Level 1");
+      });
+
+      passwordInput.addEventListener("input", () => {
+        state.password = passwordInput.value;
+        saveState();
+        evaluateAndRender();
+      });
+
+      document.getElementById("btnTogglePw").addEventListener("click", () => {
+        state.pwHidden = !state.pwHidden;
+        passwordInput.classList.toggle("masked", state.pwHidden);
+      });
+
+      document.getElementById("btnToggleFinalPw").addEventListener("click", () => {
+        state.finalPwHidden = !state.finalPwHidden;
+        updateFinalPasswordDisplay();
+      });
+
+      document.getElementById("btnPlayAgain").addEventListener("click", () => {
+        resetGame();
+        showScreen("game");
+      });
+
+      document.getElementById("btnVictoryHome").addEventListener("click", () => {
+        showScreen("home");
+      });
+
+      // Delegated actions inside dynamic rule widgets
+      rulesList.addEventListener("click", (e) => {
+        const refreshBtn = e.target.closest('[data-action="refresh-captcha"]');
+        if (refreshBtn) {
+          state.captchaIdx = (state.captchaIdx + 1) % CAPTCHA_POOL.length;
+          saveState();
+          evaluateAndRender();
+          showToast("CAPTCHA refreshed");
+        }
+      });
+
+      // =======================================================================
+      // INITIALIZATION
+      // =======================================================================
+      const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+      applyTheme(savedTheme);
+
+      if (loadState() && (state.password.length > 0 || state.unlockedLevel > 1) && !state.completed) {
+        btnContinue.style.display = "inline-flex";
+      }
+    })();
+  </script>
+</body>
+</html>
